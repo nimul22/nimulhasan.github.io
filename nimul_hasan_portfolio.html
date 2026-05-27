@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md. Nimul Hasan — Power Systems Researcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Figtree:wght@300;400;500;600&display=swap">
+<style>
+:root {
+  --bg: #0a0e14;
+  --bg2: #0f1520;
+  --bg3: #141c2b;
+  --card: #131a27;
+  --border: #1e2d42;
+  --accent: #3b82f6;
+  --accent2: #06b6d4;
+  --accent3: #f59e0b;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --soft: #94a3b8;
+  --white: #f8fafc;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Figtree', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 5%;
+  background: rgba(10,14,20,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 18px;
+  border-radius: 4px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.nav-links a.active {
+  color: var(--accent);
+  background: rgba(59,130,246,0.08);
+}
+
+/* PAGES */
+.pg { display: none; }
+.pg.active { display: block; }
+
+/* PAGE WRAPPER */
+.page {
+  position: relative;
+  z-index: 1;
+  padding: 110px 5% 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* SECTION HEADER */
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  max-width: 60px;
+  height: 1px;
+  background: var(--border);
+}
+
+.page-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(36px, 5vw, 56px);
+  color: var(--white);
+  margin-bottom: 50px;
+  line-height: 1.1;
+}
+
+/* CARDS */
+.card {
+  padding: 24px 28px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: rgba(59,130,246,0.3); }
+
+/* BUTTONS */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: none;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--soft); border: 1px solid var(--border); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* FOOTER */
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 32px 5%;
+  border-top: 1px solid var(--border);
+  margin-top: 60px;
+}
+footer p {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+/* FADE */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade { opacity: 0; animation: fadeUp 0.5s ease forwards; }
+.fade-1 { animation-delay: 0.05s; }
+.fade-2 { animation-delay: 0.12s; }
+.fade-3 { animation-delay: 0.19s; }
+.fade-4 { animation-delay: 0.26s; }
+
+/* DIVIDER */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 40px 0;
+}
+
+/* ===== HOME ===== */
+.glow {
+  position: fixed;
+  top: 20%; left: -10%;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+.glow2 {
+  position: fixed;
+  bottom: 10%; right: -5%;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(6,182,212,0.07) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 100px 5% 60px;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.hero-tag::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+.hero-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(52px, 8vw, 92px);
+  line-height: 1.05;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+.hero-name em { font-style: italic; color: var(--accent); }
+.hero-sub {
+  font-size: 18px;
+  color: var(--soft);
+  max-width: 520px;
+  margin-bottom: 44px;
+  font-weight: 300;
+}
+.stats {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+  margin-bottom: 52px;
+}
+.stat-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 40px;
+  color: var(--white);
+  line-height: 1;
+}
+.stat-num span { color: var(--accent); }
+.stat-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.cta { display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* ===== ABOUT ===== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+.about-text p {
+  color: var(--soft);
+  font-size: 16px;
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+.about-text p:first-child { font-size: 18px; color: var(--text); font-weight: 400; }
+.interests-heading {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.interests-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.interest-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--soft);
+  transition: all 0.2s;
+}
+.interest-chip:hover { border-color: var(--accent); color: var(--text); }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+.highlight-box {
+  margin-top: 60px;
+  padding: 32px 36px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+}
+.highlight-box p {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  color: var(--text);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* ===== EDUCATION ===== */
+.edu-grid { display: grid; gap: 24px; }
+.edu-card {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 28px;
+  padding: 32px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+.edu-card:hover { border-color: var(--accent); }
+.edu-year {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  padding-top: 4px;
+  line-height: 1.6;
+}
+.edu-degree {
+  font-family: 'DM Serif Display', serif;
+  font-size: 24px;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.edu-inst {
+  font-size: 14px;
+  color: var(--accent);
+  font-family: 'DM Mono', monospace;
+  margin-bottom: 8px;
+}
+.edu-detail { font-size: 14px; color: var(--muted); }
+.edu-gpa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 6px 14px;
+  background: rgba(59,130,246,0.08);
+  border: 1px solid rgba(59,130,246,0.18);
+  border-radius: 4px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--accent);
+}
+.edu-tag {
+  display: inline-block;
+  margin-top: 10px;
+  margin-left: 10px;
+  padding: 6px 12px;
+  background: rgba(245,158,11,0.08);
+  border: 1px solid rgba(245,158,11,0.18);
+  border-radius: 4px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--accent3);
+}
+
+/* ===== PUBLICATIONS ===== */
+.pub-summary {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+.pub-count {
+  padding: 16px 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-align: center;
+  min-width: 120px;
+}
+.pub-count-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px;
+  color: var(--white);
+  line-height: 1;
+}
+.pub-count-num span { color: var(--accent); }
+.pub-count-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+.tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+  overflow-x: auto;
+}
+.tab {
+  padding: 12px 22px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.2s;
+  background: none;
+  border-top: none; border-left: none; border-right: none;
+  white-space: nowrap;
+}
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab:hover { color: var(--text); }
+.pub-panel { display: none; }
+.pub-panel.active { display: grid; gap: 16px; }
+.pub-item {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 20px;
+  align-items: start;
+  padding: 22px 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: border-color 0.2s;
+}
+.pub-item:hover { border-color: rgba(59,130,246,0.3); }
+.pub-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 500;
+  padding-top: 2px;
+}
+.pub-title {
+  font-size: 14px;
+  color: var(--text);
+  font-weight: 500;
+  margin-bottom: 6px;
+  line-height: 1.55;
+}
+.pub-venue {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--accent2);
+  margin-bottom: 4px;
+}
+.pub-authors { font-size: 12px; color: var(--muted); }
+.badge {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 9px;
+  border-radius: 3px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.b-published { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2); color: #10b981; }
+.b-review { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.2); color: var(--accent3); }
+.b-accepted { background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.2); color: var(--accent); }
+
+/* ===== EXPERIENCE ===== */
+.timeline {
+  position: relative;
+  padding-left: 36px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px; top: 12px; bottom: 12px;
+  width: 1px;
+  background: var(--border);
+}
+.tl-item { position: relative; padding-bottom: 48px; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-dot {
+  position: absolute;
+  left: -31px; top: 8px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.tl-period {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.tl-type {
+  padding: 2px 8px;
+  background: rgba(59,130,246,0.08);
+  border: 1px solid rgba(59,130,246,0.18);
+  border-radius: 3px;
+  font-size: 10px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.tl-role {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.tl-org {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+.tl-points { list-style: none; display: grid; gap: 10px; }
+.tl-points li {
+  font-size: 15px;
+  color: var(--soft);
+  padding-left: 20px;
+  position: relative;
+  font-weight: 300;
+}
+.tl-points li::before {
+  content: '→';
+  position: absolute; left: 0;
+  color: var(--accent);
+  font-size: 12px;
+}
+.projects-section { margin-top: 70px; }
+.proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.proj-card {
+  padding: 24px 26px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+.proj-card:hover { border-color: var(--accent); }
+.proj-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.proj-period {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 12px;
+  letter-spacing: 0.06em;
+}
+.proj-desc { font-size: 14px; color: var(--soft); font-weight: 300; }
+
+/* ===== SKILLS ===== */
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.skill-card {
+  padding: 26px 28px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+.skill-card:hover { border-color: var(--accent); }
+.skill-cat {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.skill-cat-icon {
+  width: 28px; height: 28px;
+  border-radius: 5px;
+  background: rgba(59,130,246,0.1);
+  border: 1px solid rgba(59,130,246,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+}
+.skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-tag {
+  padding: 6px 13px;
+  background: rgba(20,28,43,0.9);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-size: 13px;
+  color: var(--soft);
+  transition: all 0.2s;
+}
+.skill-tag:hover { border-color: rgba(59,130,246,0.4); color: var(--text); }
+.cert-section { margin-top: 60px; }
+.cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.cert-card {
+  padding: 22px 26px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  border-left: 3px solid var(--accent3);
+}
+.cert-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.cert-org {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.cert-desc { font-size: 13px; color: var(--muted); }
+
+/* ===== CONTACT ===== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+.contact-list { display: grid; gap: 14px; }
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+.contact-item:hover { border-color: var(--accent); }
+.c-icon {
+  width: 40px; height: 40px;
+  border-radius: 7px;
+  background: rgba(59,130,246,0.1);
+  border: 1px solid rgba(59,130,246,0.2);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+}
+.c-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.c-value { font-size: 14px; color: var(--text); }
+.ref-heading {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.ref-cards { display: grid; gap: 16px; }
+.ref-card {
+  padding: 22px 26px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+.ref-card:hover { border-color: rgba(59,130,246,0.3); }
+.ref-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.ref-title { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--accent); margin-bottom: 2px; }
+.ref-dept { font-size: 13px; color: var(--soft); margin-bottom: 8px; }
+.ref-email { font-size: 13px; color: var(--muted); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  nav { padding: 14px 4%; }
+  .nav-links a { padding: 6px 10px; font-size: 11px; }
+  .page { padding: 100px 4% 60px; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .interests-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .cert-grid { grid-template-columns: 1fr; }
+  .proj-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .edu-card { grid-template-columns: 1fr; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="glow"></div>
+<div class="glow2"></div>
+
+<nav>
+  <span class="nav-logo" onclick="showPage('home')">Nimul Hasan</span>
+  <ul class="nav-links">
+    <li><a id="nav-about" onclick="showPage('about')">About</a></li>
+    <li><a id="nav-education" onclick="showPage('education')">Education</a></li>
+    <li><a id="nav-publications" onclick="showPage('publications')">Publications</a></li>
+    <li><a id="nav-experience" onclick="showPage('experience')">Experience</a></li>
+    <li><a id="nav-skills" onclick="showPage('skills')">Skills</a></li>
+    <li><a id="nav-contact" onclick="showPage('contact')">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HOME ===== -->
+<div id="pg-home" class="pg active">
+  <div class="hero">
+    <div>
+      <div class="hero-tag fade fade-1">Electrical Engineer &amp; Researcher</div>
+      <h1 class="hero-name fade fade-2">Md. Nimul<br><em>Hasan</em></h1>
+      <p class="hero-sub fade fade-3">Power systems, renewable energy integration, and microgrid optimization. Based in Bangladesh.</p>
+      <div class="stats fade fade-3">
+        <div>
+          <div class="stat-num">15<span>+</span></div>
+          <div class="stat-label">Publications</div>
+        </div>
+        <div>
+          <div class="stat-num">8</div>
+          <div class="stat-label">Journals Published</div>
+        </div>
+        <div>
+          <div class="stat-num">5</div>
+          <div class="stat-label">Conferences</div>
+        </div>
+        <div>
+          <div class="stat-num">3</div>
+          <div class="stat-label">Novel Algorithms</div>
+        </div>
+      </div>
+      <div class="cta fade fade-4">
+        <button class="btn btn-primary" onclick="showPage('publications')">View Publications</button>
+        <button class="btn btn-outline" onclick="showPage('contact')">Get in Touch</button>
+      </div>
+    </div>
+  </div>
+  <footer><p>Md. Nimul Hasan &mdash; Power Systems Researcher &mdash; Bangladesh</p></footer>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<div id="pg-about" class="pg">
+  <div class="page">
+    <div class="section-label fade fade-1">01 — About</div>
+    <h1 class="page-title fade fade-2">Research Background</h1>
+    <div class="about-grid fade fade-3">
+      <div class="about-text">
+        <p>Electronics and Electrical Engineer with a strong academic and research foundation in power systems, renewable energy integration, and advanced microgrid optimization.</p>
+        <p>Completed B.Sc. in Electrical, Electronic and Communication Engineering from Pabna University of Science and Technology, with a thesis on Dual Predator Optimization for hybrid energy management.</p>
+        <p>Authored and co-authored over 15 peer-reviewed journal and conference publications with a focus on novel energy management strategies, system stability, and optimization algorithms including Dual Predator Optimization.</p>
+        <p>Advanced proficiency in modeling and simulation of complex energy systems using MATLAB/Simulink, DIgSILENT PowerFactory, and HOMER, with applied expertise in hybrid renewable system design and control.</p>
+        <p>Experienced in interdisciplinary collaboration with national and international research groups, with a strong track record in technical writing and academic publishing.</p>
+      </div>
+      <div>
+        <div class="interests-heading">Research Interests</div>
+        <div class="interests-grid">
+          <div class="interest-chip"><span class="dot"></span>Power System Protection</div>
+          <div class="interest-chip"><span class="dot"></span>Microgrid Operation</div>
+          <div class="interest-chip"><span class="dot"></span>Power Quality</div>
+          <div class="interest-chip"><span class="dot"></span>System Stability</div>
+          <div class="interest-chip"><span class="dot"></span>Hybrid Renewable Energy</div>
+          <div class="interest-chip"><span class="dot"></span>Optimization &amp; Control</div>
+        </div>
+      </div>
+    </div>
+    <div class="highlight-box fade fade-4">
+      <p>"Hands-on technical exposure through industrial training at a 52.2 MW thermal power plant and professional site visits to HVDC substations, enhancing practical understanding of power generation, grid operation, and energy transmission systems."</p>
+    </div>
+  </div>
+  <footer><p>Md. Nimul Hasan &mdash; Power Systems Researcher &mdash; Bangladesh</p></footer>
+</div>
+
+<!-- ===== EDUCATION ===== -->
+<div id="pg-education" class="pg">
+  <div class="page">
+    <div class="section-label fade fade-1">02 — Education</div>
+    <h1 class="page-title fade fade-2">Academic Training</h1>
+    <div class="edu-grid">
+      <div class="edu-card fade fade-2">
+        <div class="edu-year">2019 – 2025</div>
+        <div>
+          <div class="edu-degree">Bachelor of Science</div>
+          <div class="edu-inst">Pabna University of Science and Technology</div>
+          <div class="edu-detail">Dept. of Electrical, Electronic and Communication Engineering</div>
+          <div>
+            <span class="edu-gpa">CGPA 3.07 / 4.00</span>
+            <span class="edu-tag">Thesis: Improved Energy Management via Dual Predator Optimization</span>
+          </div>
+          <div style="margin-top:14px;font-size:13px;color:var(--soft);">
+            Thesis Supervisor: Md. Fatin Ishraque, Assistant Professor
+          </div>
+        </div>
+      </div>
+      <div class="edu-card fade fade-3">
+        <div class="edu-year">2017</div>
+        <div>
+          <div class="edu-degree">Higher Secondary Certificate</div>
+          <div class="edu-inst">Dinajpur Govt. College, Dinajpur</div>
+          <span class="edu-gpa">GPA 4.17 / 5.00</span>
+        </div>
+      </div>
+      <div class="edu-card fade fade-4">
+        <div class="edu-year">2015</div>
+        <div>
+          <div class="edu-degree">Secondary School Certificate</div>
+          <div class="edu-inst">Farakkabad N.I. High School, Dinajpur</div>
+          <span class="edu-gpa">GPA 5.00 / 5.00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><p>Md. Nimul Hasan &mdash; Power Systems Researcher &mdash; Bangladesh</p></footer>
+</div>
+
+<!-- ===== PUBLICATIONS ===== -->
+<div id="pg-publications" class="pg">
+  <div class="page">
+    <div class="section-label fade fade-1">03 — Publications</div>
+    <h1 class="page-title fade fade-2">Research Output</h1>
+    <div class="pub-summary fade fade-2">
+      <div class="pub-count"><div class="pub-count-num">8</div><div class="pub-count-label">Published</div></div>
+      <div class="pub-count"><div class="pub-count-num">10</div><div class="pub-count-label">Under Review</div></div>
+      <div class="pub-count"><div class="pub-count-num">5</div><div class="pub-count-label">Conference</div></div>
+      <div class="pub-count"><div class="pub-count-num">2</div><div class="pub-count-label">Ongoing</div></div>
+    </div>
+    <div class="tabs fade fade-3">
+      <button class="tab active" onclick="showTab('published', this)">Published (8)</button>
+      <button class="tab" onclick="showTab('review', this)">Under Review (10)</button>
+      <button class="tab" onclick="showTab('conference', this)">Conference (5)</button>
+      <button class="tab" onclick="showTab('ongoing', this)">Ongoing (2)</button>
+    </div>
+
+    <!-- PUBLISHED -->
+    <div class="pub-panel active" id="tab-published">
+      <div class="pub-item"><div class="pub-num">01</div><div>
+        <div class="pub-title">Hydrogen and Fuel Cells as the Cornerstones of Universal Energy Transfer: A Comprehensive Review</div>
+        <div class="pub-venue">International Journal of Hydrogen Energy, vol. 209, p. 153486, 2026</div>
+        <div class="pub-authors">M. N. Hasan, M. F. Ishraque, S. A. Shezan, I. Kamwa, K. Ahmad, A. Alrwaili et al.</div>
+        <span class="badge b-published">Published</span>
+      </div></div>
+      <div class="pub-item"><div class="pub-num">02</div><div>
+        <div class="pub-title">Enhancing Grid Stability in Hydrogen Fuel Cell and Hydro-Based Microgrids Using Adaptive Hybrid Droop-Resonant Controllers</div>
+        <div class="pub-venue">IEEE Transactions on Industry Applications, 2026 — doi: 10.1109/TIA.2026.3676494</div>
+        <div class="pub-authors">M. F. Ishraque, M. N. Hasan, S. A. Shezan, I. Kamwa, M. S. Rahman</div>
+        <span class="badge b-published">Published</span>
+      </div></div>
+      <div class="pub-item"><div class="pub-num">03</div><div>
+        <div class="pub-title">An Innovative Method for Enhanced Energy Management in Hybrid Power Systems: Dual Predator Optimization (DPO)</div>
+        <div class="pub-venue">Arabian Journal for Science and Engineering, 2025 — doi: 10.1007/s13369-025-10254-2</div>
+        <div class="pub-authors">M. N. Hasan, M. F. Ishraque, M. S. Ahmed, F. T. Imam, S. A. Shezan, N. Ahmad</div>
+        <span class="badge b-published">Published</span>
+      </div></div>
+      <div class="pub-item"><div class="pub-num">04</div><div>
+        <div class="pub-title">An Improved Energy Management Strategy for Hybrid Power Systems Using Dual Predator Optimization</div>
+        <div class="pub-venue">Journal of Sustainable Development of Energy, Water and Environment Systems, vol. 13, no. 3, 2025</div>
+        <div class="pub-authors">M. N. Hasan, M. A. Rahman, M. F. Ishraque, K. Ahmad, S. A. Shezan, M. S. Ahmed et al.</div>
+        <span class="badge b-published">Published</span>
+      </div></div>
+      <div class="pub-item"><div class="pub-num">05</div><div>
+        <div class="pub-title">Active and Reactive Power Sharing Between Distributed Generation Units in a Micro-Grid Using Enhanced Interconnection Flow Controller</div>
+        <div class="pub-venue">International Journal of Energy Research, 2025 — doi: 10.1155/er/9987637</div>
+        <div class="pub-authors">S. M. Rizvi, A. A. Siada, M. F. Ishraque, S. A. Shezan, I. Kamwa, A. H. Alenezi, M. N. Hasan</div>
+        <span class="badge b-published">Published</span>
+      </div></div>
+      <div class="pub-item"><div class="pub-num">06</div><div>
+        <div class="pub-title">Performance Evaluation of Constant Voltage and Reactive Power Control Strategies for Renewable-Integrated Grid-Connected EV Charging Stations</div>
+        <div class="pub-venue">IEEE Transactions on Industry Applications, 2025 — doi: 10.1109/TIA.2025.3576748</div>
+        <div class="pub-authors">S. A. Shezan, M. F. Ishraque, K. Ahmad, M. N. Hasan, G. Shafiullah, M. M. Rahman</div>
+        <span class="badge b-published">Published</span>
+      </div></div>
+      <div class="pub-item"><div class="pub-num">07</div><div>
+        <div class="pub-title">Twin Fang Optimization: A Novel Approach for Improved Energy Management for Hybrid Power Systems</div>
+        <div class="pub-venue">Engineering Science and Technology, an International Journal</div>
+        <div class="pub-authors">M. N. Hasan, M. F. Ishraque, S. A. Shezan, I. Kamwa, N. Ahmad</div>
+        <span class="badge b-accepted">Accepted</span>
+      </div></div>
+      <div class="pub-item"><div class="pub-num">08</div><div>
+        <div class="pub-title">Assessment of a Grid-Connected Microgrid for Suburban Areas and EV Loads With Battery Storage During Planned Grid Outages Using DIgSILENT PowerFactory</div>
+        <div class="pub-venue">Electrical Engineering, 2025 — doi: 10.1007/s00202-025-03313-2</div>
+        <div class="pub-authors">R. Ahmed, M. N. Hasan, S. A. Shezan, M. F. Ishraque, B. K. Das, S. H. K. Tushar</div>
+        <span class="badge b-published">Published</span>
+      </div></div>
+    </div>
+
+    <!-- UNDER REVIEW -->
+    <div class="pub-panel" id="tab-review">
+      <div class="pub-item"><div class="pub-num">01</div><div>
+        <div class="pub-title">Novel Hybrid Microgrid Optimization Strategy: Dual Predator Optimization</div>
+        <div class="pub-venue">Energy Conversion and Management: X</div>
+        <div class="pub-authors">Md. Nimul Hasan, Md. Fatin Ishraque, Sk. A. Shezan, Md Enamul Haque, I. Kamwa et al.</div>
+        <span class="badge b-review">Review Resubmitted</span>
+      </div></div>
+      <div class="pub-item"><div class="pub-num">02</div><div>
+        <div class="pub-title">Stabilization of a Traditional Power System Network against Dynamic Loading</div>
+        <div class="pub-venue">Applied Energy</div>
+        <div class="pub-authors">Md. Fatin Ishraque, Md. Nimul Hasan, Sk. A. Shezan, Innocent Kamwa</div>
+        <span class="badge b-review">Under Review</span>
+      </div></div>
+      <div class="pub-item"><div class="pub-num">03</div><div>
+        <div class="pub-title">Enhancing Stability of Conventional Power Systems Under Dynamic Loading Conditions</div>
+        <div class="pub-venue">IEEE Transactions on Smart Grid</div>
+        <div class="pub-authors">Md. Fatin Ishraque, Md. Nimul Hasan, Sk. A. Shezan</div>
+        <span class="badge b-review">Under Review</span>
+      </div></div>
+      <div class="pub-item"><div class="pub-num">04</div><div>
+        <div class="pub-title">Power System Assessment of a PV-Hydro EV Charging Station with Modified Novel Control Techniques and Different Dynamic Loads</div>
+        <div class="pub-venue">IEEE Transactions on Sustainable Energy</div>
+        <div class="pub-authors">Md. Siddikur Rahman, Md. Nimul Hasan, Md. Fatin Ishraque, Sk. A. Shezan, I. Kamwa, SM Muyeen</div>
+        <span class="badge b-review">Under Review</span>
+      </div></div>
+      <div class="pub-item"><div class="pub-num">05</div><div>
+        <div class="pub-title">Operation and Assessment of a Grid-Connected Renewable-Rich Microgrid for Seashore Area of Bangladesh</div>
+        <div class="pub-venue">International Journal of Electrical Power &amp; Energy Systems</div>
+        <div class="pub-authors">M. I. Hossain, K. R. Islam, S. A. Shezan, M. N. Hasan, M. F. Ishraque, N. Amin et al.</div>
+        <span class="badge b-review">Under Review</span>
+      </div></div>
+      <div class="pub-item"><div class="pub-num">06</div><div>
+        <div class="pub-title">Power System Control and Resilience in Hybrid Microgrids: Cybersecurity, Stability and Applications</div>
+        <div class="pub-venue">Engineering</div>
+        <div class="pub-authors">M. F. Ishraque, S. A. Shezan, I. Kamwa, M. N. Hasan, M. S. Rahman et al.</div>
+        <span class="badge b-review">Under Review</span>
+      </div></div>
+      <div class="pub-item"><div class="pub-num">07</div><div>
+        <div class="pub-title">VERTEX: A Deep Reinforcement Learning Framework for EV Fast Charging-Based Energy Dispatch in Renewable Smart Grids</div>
+        <div class="pub-venue">Energy</div>
+        <div class="pub-authors">M. A. Mostakim, M. A. Habib, J. C. Bormon, M. N. Hasan, S. A. Shezan, M. F. Ishraque et al.</div>
+        <span class="badge b-review">Under Review</span>
+      </div></div>
+      <div class="pub-item"><div class="pub-num">08</div><div>
+        <div class="pub-title">Comparative Dynamic Stability Assessment of Load-Dominated and Generator-Dominated Power Networks</div>
+        <div class="pub-venue">Sustainable Energy, Grids and Networks</div>
+        <div class="pub-authors">M. M. H. Shabbir, M. N. Hasan, S. A. Shezan, M. F. Ishraque, M. R. Islam, I. Kamwa et al.</div>
+        <span class="badge b-review">Under Review</span>
+      </div></div>
+      <div class="pub-item"><div class="pub-num">09</div><div>
+        <div class="pub-title">Techno-Economic Optimization and Dynamic Performance Assessment of a Grid-Connected Industrial Microgrid with Renewable and EV Integration</div>
+        <div class="pub-venue">Arabian Journal for Science and Engineering</div>
+        <div class="pub-authors">M. A. Habib, M. Sabiruzzaman, M. S. Islam, M. N. Hasan, S. S. Arefin, M. F. Ishraque et al.</div>
+        <span class="badge b-review">Under Review</span>
+      </div></div>
+      <div class="pub-item"><div class="pub-num">10</div><div>
+        <div class="pub-title">Optimal Design and Performance Evaluation of a Renewable Hydrogen-Based EV Charging Microgrid Using H-ANT-WOA Algorithm in Southern Bangladesh</div>
+        <div class="pub-venue">Renewable Energy</div>
+        <div class="pub-authors">M. Sabiruzzaman, M. A. Habib, M. S. H. Arik, M. N. Hasan, S. A. Shezan, M. F. Ishraque et al.</div>
+        <span class="badge b-review">Under Review</span>
+      </div></div>
+    </div>
+
+    <!-- CONFERENCE -->
+    <div class="pub-panel" id="tab-conference">
+      <div class="pub-item"><div class="pub-num">01</div><div>
+        <div class="pub-title">Power System Assessment of a Solar-Geothermal-Hydro Microgrid under Dynamic Load Conditions using Different Control Strategies</div>
+        <div class="pub-venue">IEEE ETFG 2025, Wollongong, Australia — doi: 10.1109/ETFG61999.2025.11401154</div>
+        <div class="pub-authors">M. N. Hasan, M. F. Ishraque, S. A. Shezan, G. Shafiullah, M. Uddin</div>
+        <span class="badge b-published">Published</span>
+      </div></div>
+      <div class="pub-item"><div class="pub-num">02</div><div>
+        <div class="pub-title">Optimization and Techno-Economic Assessment of Hydrogen-Electrolyzer-Fuel Cell Hybrid Grid Connected EV Charging Stations</div>
+        <div class="pub-venue">IEEE Power Electronics Smart Grid and Renewable Energy Conference 2025</div>
+        <div class="pub-authors">Md. Nimul Hasan, Md. Fatin Ishraque, Sk. A. Shezan, Nuvvua S S Ramakrishna</div>
+        <span class="badge b-accepted">Accepted</span>
+      </div></div>
+      <div class="pub-item"><div class="pub-num">03</div><div>
+        <div class="pub-title">Power System and Reliability Analysis of Geothermal and Hydrogen Storage-Orientated Smart Grid for Mining and Agricultural Application</div>
+        <div class="pub-venue">IEEE SPIES 2025, Shanghai, China — doi: 10.1109/SPIES67451.2025.11381476</div>
+        <div class="pub-authors">M. N. Hasan, S. A. Shezan, M. F. Ishraque, S. Muyeen, I. Kamwa</div>
+        <span class="badge b-published">Published</span>
+      </div></div>
+      <div class="pub-item"><div class="pub-num">04</div><div>
+        <div class="pub-title">Techno-Economic Feasibility and Power System Assessment of Solar-Hydro-BESS-EVCS Grid-Connected Microgrid Using SSHO Optimization and Droop Control</div>
+        <div class="pub-venue">SEGE 2026</div>
+        <div class="pub-authors">M. F. Ishraque, M. N. Hasan, S. A. Shezan, I. Kamwa, G. Shafiullah</div>
+        <span class="badge b-accepted">Accepted</span>
+      </div></div>
+      <div class="pub-item"><div class="pub-num">05</div><div>
+        <div class="pub-title">Operating State Transformation in Distribution Networks Driven by Wind and Load Integration Under Normal and Disturbance Conditions</div>
+        <div class="pub-venue">INDIN 2026</div>
+        <div class="pub-authors">M. M. H. Shabbir, A. Rahman, M. N. Hasan, S. A. Shezan, M. F. Ishraque</div>
+        <span class="badge b-review">Under Review</span>
+      </div></div>
+    </div>
+
+    <!-- ONGOING -->
+    <div class="pub-panel" id="tab-ongoing">
+      <div class="pub-item"><div class="pub-num">01</div><div>
+        <div class="pub-title">Industrial and Large-Scale Battery Waste Management: A Critical Review</div>
+        <div class="pub-venue">Cleaner Waste Systems</div>
+        <div class="pub-authors">Naveed Ahmad, Sk. A. Shezan, Md. Nimul Hasan, Md. Fatin Ishraque, GM Shafiullah, Farooq Ahmad et al.</div>
+        <span class="badge b-review">Ready for Submission</span>
+      </div></div>
+      <div class="pub-item"><div class="pub-num">02</div><div>
+        <div class="pub-title">A Review on Applications of Machine Learning in Power Grid Optimization and Renewable Energy Integration</div>
+        <div class="pub-venue">Target journal TBD</div>
+        <div class="pub-authors">Md. Nimul Hasan, Md. Fatin Ishraque, Sk. A. Shezan, Innocent Kamwa, Naveed Ahmad, Farooq Ahmad</div>
+        <span class="badge b-review">Ready for Submission</span>
+      </div></div>
+    </div>
+  </div>
+  <footer><p>Md. Nimul Hasan &mdash; Power Systems Researcher &mdash; Bangladesh</p></footer>
+</div>
+
+<!-- ===== EXPERIENCE ===== -->
+<div id="pg-experience" class="pg">
+  <div class="page">
+    <div class="section-label fade fade-1">04 — Experience</div>
+    <h1 class="page-title fade fade-2">Professional Work</h1>
+    <div class="timeline fade fade-3">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">Aug 2024 – Dec 2025 <span class="tl-type">Research</span></div>
+        <div class="tl-role">Research Assistant</div>
+        <div class="tl-org">Pabna University of Science and Technology, Bangladesh</div>
+        <ul class="tl-points">
+          <li>Worked on journals and conference articles under supervision of Asst. Prof. Md. Fatin Ishraque, Dept. of EECE, PUST.</li>
+          <li>Developed and optimized hybrid renewable energy systems (solar, wind, battery) using Dual Predator Optimization (DPO).</li>
+          <li>Simulated and modeled smart microgrids, EV charging stations, and power systems using MATLAB/Simulink, DIgSILENT PowerFactory, and HOMER.</li>
+          <li>Conducted interdisciplinary research on energy storage management and microgrid resilience in power systems.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">Feb 2024 <span class="tl-type">Industry</span></div>
+        <div class="tl-role">Intern Engineer</div>
+        <div class="tl-org">Raj Lanka Power Company Limited (52.2 MW HFO Plant), Natore, Rajshahi</div>
+        <ul class="tl-points">
+          <li>Gained hands-on experience in thermal power plant operations and plant processes.</li>
+          <li>Worked closely with engineering teams on maintenance and operation of the power plant.</li>
+          <li>Strengthened knowledge of energy management and industrial safety protocols.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">18 Aug 2024 <span class="tl-type">Technical Visit</span></div>
+        <div class="tl-role">HVDC Substation Visit</div>
+        <div class="tl-org">IEEE Program, Bheramara, Kushtia, Bangladesh</div>
+        <ul class="tl-points">
+          <li>Observed operations of a high-voltage direct current (HVDC) substation.</li>
+          <li>Gained insights into advanced power transmission technologies and grid interconnection systems.</li>
+          <li>Networked with professionals on the role of HVDC in energy efficiency and grid reliability.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="projects-section fade fade-4">
+      <div class="section-label">Academic Projects</div>
+      <div class="proj-grid">
+        <div class="proj-card">
+          <div class="proj-title">IoT-Based Smart Home Control and Monitoring System</div>
+          <div class="proj-period">June 2023 – July 2023</div>
+          <div class="proj-desc">Designed a smart home system using IoT technology to control household devices via Wi-Fi and mobile applications, ensuring efficient energy utilization and enhanced safety features.</div>
+        </div>
+        <div class="proj-card">
+          <div class="proj-title">Electronic Light Stump for Cricket Tournament</div>
+          <div class="proj-period">Shaheed Zahid Memorial Cricket Tournament, PUST</div>
+          <div class="proj-desc">Designed and developed an Arduino-based electronic light stump system featuring LED indicators to detect and display wicket dislodgement in real time. Received Certificate of Appreciation from PUST.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><p>Md. Nimul Hasan &mdash; Power Systems Researcher &mdash; Bangladesh</p></footer>
+</div>
+
+<!-- ===== SKILLS ===== -->
+<div id="pg-skills" class="pg">
+  <div class="page">
+    <div class="section-label fade fade-1">05 — Skills</div>
+    <h1 class="page-title fade fade-2">Technical Toolkit</h1>
+    <div class="skills-grid fade fade-3">
+      <div class="skill-card">
+        <div class="skill-cat"><span class="skill-cat-icon">⚡</span>Simulation Software</div>
+        <div class="skill-tags">
+          <span class="skill-tag">MATLAB / Simulink</span>
+          <span class="skill-tag">DIgSILENT PowerFactory</span>
+          <span class="skill-tag">HOMER</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat"><span class="skill-cat-icon">☀️</span>Renewable Energy</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Solar PV</span>
+          <span class="skill-tag">Wind Energy</span>
+          <span class="skill-tag">Hybrid Systems</span>
+          <span class="skill-tag">EV Integration</span>
+          <span class="skill-tag">Hydrogen / Fuel Cell</span>
+          <span class="skill-tag">BESS</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat"><span class="skill-cat-icon">🔧</span>Power Systems</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Microgrid Design</span>
+          <span class="skill-tag">Grid Stability</span>
+          <span class="skill-tag">Droop Control</span>
+          <span class="skill-tag">HVDC</span>
+          <span class="skill-tag">Power Quality</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat"><span class="skill-cat-icon">🤖</span>Optimization &amp; AI</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Dual Predator Optimization</span>
+          <span class="skill-tag">Twin Fang Optimization</span>
+          <span class="skill-tag">Deep Reinforcement Learning</span>
+          <span class="skill-tag">BiLSTM</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat"><span class="skill-cat-icon">💡</span>Embedded Systems</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Arduino</span>
+          <span class="skill-tag">Microcontrollers</span>
+          <span class="skill-tag">IoT</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat"><span class="skill-cat-icon">📝</span>Documentation</div>
+        <div class="skill-tags">
+          <span class="skill-tag">LaTeX (Overleaf)</span>
+          <span class="skill-tag">AutoCAD</span>
+          <span class="skill-tag">MS Office</span>
+          <span class="skill-tag">EndNote</span>
+        </div>
+      </div>
+    </div>
+    <div class="cert-section fade fade-4">
+      <div class="section-label">Certifications</div>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <div class="cert-title">Certificate of Appreciation</div>
+          <div class="cert-org">Pabna University of Science and Technology</div>
+          <div class="cert-desc">Shaheed Zahid Memorial T-10 Cricket Tournament 2025. Acknowledged for developing the Electronic LED Cricket Stump and Bail.</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-title">Industrial Training Certificate</div>
+          <div class="cert-org">Raj Lanka 52.2 MW HFO Fired Power Plant</div>
+          <div class="cert-desc">Completed industrial training in Operations and Maintenance of thermal power plant systems.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><p>Md. Nimul Hasan &mdash; Power Systems Researcher &mdash; Bangladesh</p></footer>
+</div>
+
+<!-- ===== CONTACT ===== -->
+<div id="pg-contact" class="pg">
+  <div class="page">
+    <div class="section-label fade fade-1">06 — Contact</div>
+    <h1 class="page-title fade fade-2">Get in Touch</h1>
+    <div class="contact-grid fade fade-3">
+      <div class="contact-list">
+        <a href="mailto:nimul34.din.h@gmail.com" class="contact-item">
+          <div class="c-icon">✉️</div>
+          <div><div class="c-label">Email</div><div class="c-value">nimul34.din.h@gmail.com</div></div>
+        </a>
+        <a href="tel:+8801315159870" class="contact-item">
+          <div class="c-icon">📞</div>
+          <div><div class="c-label">Phone</div><div class="c-value">+880 1315 159 870</div></div>
+        </a>
+        <a href="https://linkedin.com/in/nimulhasan/" target="_blank" class="contact-item">
+          <div class="c-icon">💼</div>
+          <div><div class="c-label">LinkedIn</div><div class="c-value">linkedin.com/in/nimulhasan</div></div>
+        </a>
+        <a href="https://scholar.google.com/nimulhasan" target="_blank" class="contact-item">
+          <div class="c-icon">🎓</div>
+          <div><div class="c-label">Google Scholar</div><div class="c-value">scholar.google.com/nimulhasan</div></div>
+        </a>
+        <div class="contact-item" style="cursor:default;">
+          <div class="c-icon">📍</div>
+          <div><div class="c-label">Location</div><div class="c-value">Farakkabad-5210, Biral, Dinajpur, Bangladesh</div></div>
+        </div>
+      </div>
+      <div class="fade fade-4">
+        <div class="ref-heading">Referees</div>
+        <div class="ref-cards">
+          <div class="ref-card">
+            <div class="ref-name">Md. Fatin Ishraque</div>
+            <div class="ref-title">Assistant Professor</div>
+            <div class="ref-dept">Dept. of EECE, Pabna University of Science and Technology</div>
+            <div class="ref-email">fatineeeruet@gmail.com</div>
+          </div>
+          <div class="ref-card">
+            <div class="ref-name">Dr. Sheikh Rashel Al Ahmed</div>
+            <div class="ref-title">Professor and Chairman</div>
+            <div class="ref-dept">Dept. of EECE, Pabna University of Science and Technology</div>
+            <div class="ref-email">skrashel.ru@gmail.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><p>Md. Nimul Hasan &mdash; Power Systems Researcher &mdash; Bangladesh</p></footer>
+</div>
+
+<script>
+function showPage(id) {
+  // Hide all pages
+  document.querySelectorAll('.pg').forEach(p => p.classList.remove('active'));
+  // Remove all nav active states
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+
+  // Show target page
+  document.getElementById('pg-' + id).classList.add('active');
+
+  // Re-trigger fade animations
+  var fades = document.querySelectorAll('#pg-' + id + ' .fade');
+  fades.forEach(function(el) {
+    el.style.animation = 'none';
+    el.offsetHeight; // reflow
+    el.style.animation = '';
+  });
+
+  // Set active nav link
+  var navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active');
+
+  // Scroll to top
+  window.scrollTo(0, 0);
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll('.pub-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
